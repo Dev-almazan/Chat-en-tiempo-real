@@ -1,38 +1,93 @@
+<main class="chat-page">
+    <div class="chat-shell">
+        <header class="chat-header">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3.1A7.5 7.5 0 1 1 20 11.5Z" />
+                        <path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01" />
+                    </svg>
+                </div>
+                <div>
+                    <p class="brand-eyebrow">CHAT EN VIVO</p>
+                    <h1>Conecta en tiempo real</h1>
+                </div>
+            </div>
 
-<section>
-    <div class="chat-section">
-        <div class="card">
-            <!-- HEADER -->
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <i class="fas fa-angle-left"></i>
-                <p class="mb-0 fw-bold">Chat en tiempo real</p>
-                <i class="fas fa-times"></i>
+            <div class="current-user">
+                <div id="userAvatar" class="avatar profile-avatar" aria-hidden="true">?</div>
+                <div class="current-user-info">
+                    <span id="currentUsername" class="current-username">Invitado</span>
+                    <span class="connection-state">
+                        <span id="connectionDot" class="connection-dot"></span>
+                        <span id="connectionLabel">Conectando...</span>
+                    </span>
+                </div>
             </div>
-            <!-- CUERPO DEL CHAT -->
-            <div id="chatBox" class="card-body">
-            </div>
-            <!-- FOOTER -->
-            <div class="card-footer">
-                <form id="formChat">
-                    <input class="form-control" id="inputChat" placeholder="Escribe un nuevo mensaje.." />
-                    <button type="submit" class="btn btn-primary">
-                        <svg fill="#fff" height="22px" width="22px" xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 495.003 495.003" stroke="#fff">
-                            <path
-                                d="M164.711,456.687c0,2.966,1.647,5.686,4.266,7.072c2.617,1.385,5.799,1.207,8.245-0.468l55.09-37.616 l-67.6-32.22V456.687z" />
-                            <path
-                                d="M492.431,32.443c-1.513-1.395-3.466-2.125-5.44-2.125c-1.19,0-2.377,0.264-3.5,0.816L7.905,264.422 c-4.861,2.389-7.937,7.353-7.904,12.783c0.033,5.423,3.161,10.353,8.057,12.689l125.342,59.724l250.62-205.99L164.455,364.414 l156.145,74.4c1.918,0.919,4.012,1.376,6.084,1.376c1.768,0,3.519-0.322,5.186-0.977c3.637-1.438,6.527-4.318,7.97-7.956 L494.436,41.257C495.66,38.188,494.862,34.679,492.431,32.443z" />
+        </header>
+
+        <section class="chat-panel" aria-label="Chat en tiempo real">
+            <div class="panel-heading">
+                <div>
+                    <h2>Conversación</h2>
+                    <p>Comparte tus ideas al instante</p>
+                </div>
+                <div class="panel-actions">
+                    <button id="soundToggle" class="sound-toggle" type="button" aria-pressed="true">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+                            <path class="sound-wave" d="M15.5 8.5a5 5 0 0 1 0 7" />
+                            <path class="sound-wave" d="M18.5 5.5a9 9 0 0 1 0 13" />
                         </svg>
+                        <span id="soundLabel">Sonido activo</span>
                     </button>
-                </form>
+                    <span class="live-badge"><span></span> En vivo</span>
+                </div>
             </div>
 
-        </div>
+            <div id="chatBox" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <path d="M39 22.5a15 15 0 0 1-15 15H12l3.6-6.2A15 15 0 1 1 39 22.5Z" />
+                            <path d="M18 22h.02M24 22h.02M30 22h.02" />
+                        </svg>
+                    </div>
+                    <strong>¡La conversación comienza aquí!</strong>
+                    <p>Envía el primer mensaje y conecta con los demás.</p>
+                </div>
+            </div>
+
+            <footer class="chat-composer">
+                <form id="formChat" autocomplete="off">
+                    <div class="compose-row">
+                        <input
+                            id="inputChat"
+                            class="chat-input"
+                            type="text"
+                            maxlength="500"
+                            placeholder="Escribe un mensaje..."
+                            aria-label="Escribe un mensaje"
+                        />
+                        <button id="sendButton" class="send-button" type="submit" aria-label="Enviar mensaje" disabled>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m21 3-7.2 18-3.3-7.5L3 10.2 21 3Z" />
+                                <path d="M10.5 13.5 15 9" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="compose-hint">
+                        <span>Presiona <kbd>Enter</kbd> para enviar</span>
+                        <span id="charCount">0/500</span>
+                    </div>
+                </form>
+            </footer>
+        </section>
+
+        <p class="chat-caption">Conversaciones simples, conexiones en tiempo real.</p>
     </div>
-</section>
+</main>
 
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="/socket.io/socket.io.js"></script>
-<script src="./js/index.js"></script>
+<script src="/js/index.js"></script>
